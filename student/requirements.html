@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Requirements – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.step-indicator { display:flex; align-items:center; gap:0; margin-bottom:32px; }
+.step { display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:600; color:var(--text-secondary); }
+.step.active { color:var(--accent); }
+.step.done { color:var(--success); }
+.step-num { width:28px; height:28px; border-radius:50%; border:2px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; flex-shrink:0; }
+.step.done .step-num { background:var(--success); border-color:var(--success); color:#000; }
+.step.active .step-num { background:var(--accent); border-color:var(--accent); color:#fff; }
+.step-line { flex:1; height:2px; background:var(--border); margin:0 8px; }
+.step-line.done { background:var(--success); }
+
+.type-card { background:var(--bg-card); border:2px solid var(--border); border-radius:14px; padding:24px; cursor:pointer; transition:all 0.2s; text-align:center; }
+.type-card:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 24px rgba(108,99,255,0.2); }
+.type-card .icon { width:56px; height:56px; border-radius:14px; background:rgba(108,99,255,0.12); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--accent); margin:0 auto 14px; }
+.type-card h3 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+.type-card p { font-size:0.78rem; color:var(--text-secondary); }
+
+.req-item { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; background:var(--bg-dark); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; gap:12px; flex-wrap:wrap; }
+.req-item .req-info { display:flex; align-items:center; gap:12px; }
+.req-item .req-icon { width:36px; height:36px; border-radius:8px; background:rgba(108,99,255,0.12); display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0; }
+.req-item .req-name { font-size:0.88rem; font-weight:600; }
+.req-item .req-status { font-size:0.75rem; color:var(--text-secondary); margin-top:2px; }
+.upload-btn { position:relative; overflow:hidden; }
+.upload-btn input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.file-uploaded { color:var(--success); font-size:0.78rem; margin-top:4px; display:none; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Submission of Requirements</h1>
+        <p>Please select your enrollment type to view and submit the required documents.</p>
+      </div>
+    </div>
+    <div class="page-content">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step active" id="step1ind"><div class="step-num">1</div> Select Type</div>
+        <div class="step-line" id="line1"></div>
+        <div class="step" id="step2ind"><div class="step-num">2</div> Upload Documents</div>
+        <div class="step-line" id="line2"></div>
+        <div class="step" id="step3ind"><div class="step-num">3</div> Submit</div>
+      </div>
+
+      <!-- Step 1: Select Type -->
+      <div id="step1">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:760px">
+          <div class="type-card" onclick="selectType('freshmen')">
+            <div class="icon"><i class="fa fa-user-graduate"></i></div>
+            <h3>Freshmen</h3>
+            <p>First-time college enrollees entering their first year.</p>
+          </div>
+          <div class="type-card" onclick="selectType('transferee')">
+            <div class="icon"><i class="fa fa-right-left"></i></div>
+            <h3>Transferee</h3>
+            <p>Students transferring from another school or university.</p>
+          </div>
+          <div class="type-card" onclick="selectType('regular')">
+            <div class="icon"><i class="fa fa-id-card"></i></div>
+            <h3>Regular Student</h3>
+            <p>Currently enrolled students for the next semester.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Upload Documents -->
+      <div id="step2" style="display:none">
+        <div class="card" style="max-width:700px">
+          <div class="card-header">
+            <div>
+              <h3 id="reqTitle"></h3>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:4px">Please upload the following documents:</p>
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="goBack()"><i class="fa fa-arrow-left"></i> Back</button>
+          </div>
+          <div class="card-body" id="reqList"></div>
+          <div style="padding:0 22px 22px">
+            <button class="btn btn-primary" style="width:auto" onclick="goToStep3()"><i class="fa fa-arrow-right"></i> Continue to Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Submit -->
+      <div id="step3" style="display:none">
+        <div class="card" style="max-width:700px">
+          <div class="card-header">
+            <h3><i class="fa fa-paper-plane" style="color:var(--accent)"></i> Submit Requirements</h3>
+            <button class="btn btn-sm btn-secondary" onclick="goToStep2()"><i class="fa fa-arrow-left"></i> Back</button>
+          </div>
+          <div class="card-body">
+            <div id="submitSummary" style="margin-bottom:20px"></div>
+            <div class="form-group">
+              <label>Additional Notes (Optional)</label>
+              <textarea rows="3" placeholder="Any additional information for the admin..."></textarea>
+            </div>
+            <div style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:0.83rem;color:var(--text-secondary)">
+              <i class="fa fa-info-circle" style="color:var(--accent)"></i> After submission, your status will be set to <strong style="color:var(--warning)">Pending Review</strong>. The admin will evaluate your documents and notify you of the result.
+            </div>
+            <button class="btn btn-primary" style="width:auto" onclick="submitRequirements()"><i class="fa fa-paper-plane"></i> Submit All Requirements</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div id="stepDone" style="display:none">
+        <div class="card" style="max-width:700px">
+          <div class="card-body" style="text-align:center;padding:48px">
+            <div style="width:72px;height:72px;border-radius:50%;background:rgba(6,214,160,0.15);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--success);margin:0 auto 20px"><i class="fa fa-circle-check"></i></div>
+            <h2 style="margin-bottom:8px">Requirements Submitted!</h2>
+            <p style="color:var(--text-secondary);margin-bottom:24px">Your documents have been submitted successfully. The admin will review your requirements and notify you of the result.</p>
+            <div style="background:rgba(255,183,3,0.1);border:1px solid rgba(255,183,3,0.3);border-radius:10px;padding:14px;margin-bottom:24px;font-size:0.85rem">
+              <i class="fa fa-clock" style="color:var(--warning)"></i> Status: <strong style="color:var(--warning)">Pending Review</strong>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <a href="notifications.html" class="btn btn-outline" style="width:auto"><i class="fa fa-bell"></i> View Notifications</a>
+              <a href="appstatus.html" class="btn btn-primary" style="width:auto"><i class="fa fa-chart-line"></i> Track Progress</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('requirements.html');
+
+const REQUIREMENTS = {
+  freshmen: {
+    title: 'Freshmen Requirements',
+    icon: 'fa-user-graduate',
+    items: [
+      'Form 138 (Report Card)',
+      'Certificate of Good Moral Character',
+      'PSA Birth Certificate',
+      '2x2 ID Picture'
+    ]
+  },
+  transferee: {
+    title: 'Transferee Requirements',
+    icon: 'fa-right-left',
+    items: [
+      'Transcript of Records (TOR)',
+      'Honorable Dismissal',
+      'Certificate of Good Moral Character',
+      'PSA Birth Certificate'
+    ]
+  },
+  regular: {
+    title: 'Regular Student Requirements',
+    icon: 'fa-id-card',
+    items: [
+      'Previous Semester Grades',
+      'Clearance Form',
+      'Updated Registration Form'
+    ]
+  }
+};
+
+let currentType = '';
+let uploadedFiles = {};
+
+function selectType(type) {
+  currentType = type;
+  const req = REQUIREMENTS[type];
+  document.getElementById('reqTitle').innerHTML = `<i class="fa ${req.icon}" style="color:var(--accent)"></i> ${req.title}`;
+  const list = document.getElementById('reqList');
+  list.innerHTML = req.items.map((item, i) => `
+    <div class="req-item">
+      <div class="req-info">
+        <div class="req-icon"><i class="fa fa-file-alt"></i></div>
+        <div>
+          <div class="req-name">${item}</div>
+          <div class="req-status" id="status_${i}">No file selected</div>
+        </div>
+      </div>
+      <div>
+        <label class="btn btn-sm btn-outline upload-btn">
+          <i class="fa fa-upload"></i> Upload
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="fileSelected(${i}, this, '${item}')">
+        </label>
+      </div>
+    </div>
+  `).join('');
+  uploadedFiles = {};
+  goToStep2();
+}
+
+function fileSelected(index, input, name) {
+  if (input.files[0]) {
+    uploadedFiles[index] = { name: input.files[0].name, req: name };
+    document.getElementById('status_${index}').textContent = '✓ ' + input.files[0].name;
+    const statusEl = document.getElementById('status_' + index);
+    statusEl.textContent = '✓ ' + input.files[0].name;
+    statusEl.style.color = 'var(--success)';
+  }
+}
+
+function goToStep2() {
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+  document.getElementById('step3').style.display = 'none';
+  setStep(2);
+}
+
+function goToStep3() {
+  const req = REQUIREMENTS[currentType];
+  const summary = req.items.map((item, i) => {
+    const uploaded = uploadedFiles[i];
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.85rem">
+      <span>${item}</span>
+      ${uploaded ? `<span style="color:var(--success)"><i class="fa fa-check"></i> ${uploaded.name}</span>` : `<span style="color:var(--warning)"><i class="fa fa-triangle-exclamation"></i> Not uploaded</span>`}
+    </div>`;
+  }).join('');
+  document.getElementById('submitSummary').innerHTML = `<div style="margin-bottom:16px;font-size:0.85rem;font-weight:600;color:var(--text-secondary)">DOCUMENT SUMMARY</div>${summary}`;
+  document.getElementById('step2').style.display = 'none';
+  document.getElementById('step3').style.display = 'block';
+  setStep(3);
+}
+
+function goBack() {
+  document.getElementById('step1').style.display = 'block';
+  document.getElementById('step2').style.display = 'none';
+  document.getElementById('step3').style.display = 'none';
+  setStep(1);
+}
+
+function goToStep2() {
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+  document.getElementById('step3').style.display = 'none';
+  setStep(2);
+}
+
+function submitRequirements() {
+  // Save submission to localStorage for admin to see
+  const submissions = JSON.parse(localStorage.getItem('sims_submissions') || '[]');
+  const user = JSON.parse(localStorage.getItem('sims_user'));
+  submissions.push({
+    id: Date.now(),
+    student: user.name,
+    type: currentType.charAt(0).toUpperCase() + currentType.slice(1),
+    files: REQUIREMENTS[currentType].items,
+    status: 'Pending Review',
+    date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+  });
+  localStorage.setItem('sims_submissions', JSON.stringify(submissions));
+
+  // Save notification
+  const notifs = JSON.parse(localStorage.getItem('sims_notifs_student') || '[]');
+  notifs.unshift({ msg: 'Your requirements have been submitted and are now Pending Review.', time: 'Just now', icon: 'fa-clock', color: 'var(--warning)' });
+  localStorage.setItem('sims_notifs_student', JSON.stringify(notifs));
+
+  document.getElementById('step3').style.display = 'none';
+  document.getElementById('stepDone').style.display = 'block';
+  setStep(3, true);
+}
+
+function setStep(active, done) {
+  [1,2,3].forEach(n => {
+    const el = document.getElementById('step'+n+'ind');
+    el.className = 'step' + (n < active ? ' done' : n === active ? ' active' : '');
+    if (done && n === 3) el.className = 'step done';
+  });
+  [1,2].forEach(n => {
+    const el = document.getElementById('line'+n);
+    el.className = 'step-line' + (n < active ? ' done' : '');
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasks – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.task-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:transform 0.2s,box-shadow 0.2s}
+.task-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+.task-card.completed{opacity:0.6}
+.task-type{font-size:0.72rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(108,99,255,0.15);color:var(--accent)}
+.task-due{font-size:0.78rem;color:var(--text-secondary)}
+.task-due.overdue{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Tasks</h1>
+        <p>Track assignments, projects and homework</p>
+      </div>
+      <div class="topbar-right"><button class="btn btn-primary btn-sm" onclick="openModal('addModal')"><i class="fa fa-plus"></i> Add Task</button></div>
+    </div>
+    <div class="page-content">
+      <div class="stats-grid" style="margin-bottom:20px">
+        <div class="stat-card"><div class="stat-icon orange"><i class="fa fa-hourglass-half"></i></div><div class="stat-info"><div class="value">3</div><div class="label">Pending</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa fa-spinner"></i></div><div class="stat-info"><div class="value">1</div><div class="label">In Progress</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa fa-circle-check"></i></div><div class="stat-info"><div class="value">6</div><div class="label">Completed</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><i class="fa fa-list-check"></i></div><div class="stat-info"><div class="value">10</div><div class="label">Total Tasks</div></div></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" onclick="filterTasks('')">All</button>
+        <button class="btn btn-sm btn-secondary" onclick="filterTasks('Pending')">Pending</button>
+        <button class="btn btn-sm btn-secondary" onclick="filterTasks('In Progress')">In Progress</button>
+        <button class="btn btn-sm btn-secondary" onclick="filterTasks('Completed')">Completed</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px" id="tasksGrid">
+        <div class="task-card" data-status="In Progress"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span class="task-type">Assignment</span></div><h3 style="font-size:0.95rem;margin-bottom:6px">Web Dev Assignment 3</h3><p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">Create a responsive landing page using HTML/CSS.</p><div class="task-due" style="margin-bottom:12px"><i class="fa fa-calendar"></i> Due: Jan 20, 2025</div><div style="font-size:0.78rem;padding:4px 10px;border-radius:20px;background:rgba(108,99,255,0.2);color:var(--accent);display:inline-block">In Progress</div></div>
+        <div class="task-card" data-status="Pending"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span class="task-type">Project</span></div><h3 style="font-size:0.95rem;margin-bottom:6px">DB Project Proposal</h3><p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">Submit a 2-page project proposal for the database system.</p><div class="task-due" style="margin-bottom:12px"><i class="fa fa-calendar"></i> Due: Jan 25, 2025</div><div style="font-size:0.78rem;padding:4px 10px;border-radius:20px;background:rgba(255,183,3,0.15);color:var(--warning);display:inline-block">Pending</div></div>
+        <div class="task-card" data-status="Pending"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span class="task-type">Homework</span></div><h3 style="font-size:0.95rem;margin-bottom:6px">Algorithm Homework</h3><p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">Solve 5 sorting algorithm problems.</p><div class="task-due overdue" style="margin-bottom:12px"><i class="fa fa-calendar-xmark"></i> Overdue: Jan 10, 2025</div><div style="font-size:0.78rem;padding:4px 10px;border-radius:20px;background:rgba(255,183,3,0.15);color:var(--warning);display:inline-block">Pending</div></div>
+        <div class="task-card completed" data-status="Completed"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><span class="task-type">Exam</span></div><h3 style="font-size:0.95rem;margin-bottom:6px;text-decoration:line-through">Midterm Exam Review</h3><div class="task-due" style="margin-bottom:12px"><i class="fa fa-calendar"></i> Due: Jan 8, 2025</div><div style="font-size:0.78rem;padding:4px 10px;border-radius:20px;background:rgba(6,214,160,0.15);color:var(--success);display:inline-block">Completed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Add Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-plus"></i> Add Task</h3><button class="modal-close" onclick="closeModal('addModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Title *</label><input type="text" required placeholder="e.g. Math Assignment 1"></div>
+      <div class="form-group"><label>Type</label><select><option>Assignment</option><option>Project</option><option>Homework</option><option>Exam</option><option>Other</option></select></div>
+      <div class="form-group"><label>Description</label><textarea rows="3" placeholder="Optional details..."></textarea></div>
+      <div class="form-group"><label>Due Date</label><input type="date"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Task added!');closeModal('addModal')"><i class="fa fa-save"></i> Add Task</button>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('tasks.html');
+function filterTasks(status) {
+  document.querySelectorAll('#tasksGrid .task-card').forEach(card => {
+    card.style.display = (!status || card.dataset.status === status) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

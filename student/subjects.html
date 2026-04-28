@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Subjects – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Subjects</h1>
+        <p>Accepted subject enrollments</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-present">Enrolled</span></div>
+          <h3 style="font-size:0.95rem;margin-bottom:4px">Web Development</h3>
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:10px">BS Information Technology</p>
+          <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px;margin-bottom:12px">
+            <span><i class="fa fa-user" style="width:14px"></i> Prof. Santos</span>
+            <span><i class="fa fa-clock" style="width:14px"></i> Monday 8:00 AM – 10:00 AM</span>
+            <span><i class="fa fa-door-open" style="width:14px"></i> Room 101</span>
+            <span><i class="fa fa-star" style="width:14px"></i> 3 units</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:5px"><span style="color:var(--text-secondary)">Attendance</span><span style="color:var(--accent);font-weight:700">90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:6px">9 present / 10 sessions</div>
+        </div></div>
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-present">Enrolled</span></div>
+          <h3 style="font-size:0.95rem;margin-bottom:4px">Database Management</h3>
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:10px">BS Information Technology</p>
+          <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px;margin-bottom:12px">
+            <span><i class="fa fa-user" style="width:14px"></i> Prof. Cruz</span>
+            <span><i class="fa fa-clock" style="width:14px"></i> Wednesday 1:00 PM – 3:00 PM</span>
+            <span><i class="fa fa-door-open" style="width:14px"></i> Room 103</span>
+            <span><i class="fa fa-star" style="width:14px"></i> 3 units</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:5px"><span style="color:var(--text-secondary)">Attendance</span><span style="color:var(--accent);font-weight:700">80%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:6px">8 present / 10 sessions</div>
+        </div></div>
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-present">Enrolled</span></div>
+          <h3 style="font-size:0.95rem;margin-bottom:4px">Data Structures</h3>
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:10px">BS Computer Science</p>
+          <div style="font-size:0.8rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px;margin-bottom:12px">
+            <span><i class="fa fa-user" style="width:14px"></i> Prof. Reyes</span>
+            <span><i class="fa fa-clock" style="width:14px"></i> Tuesday 10:00 AM – 12:00 PM</span>
+            <span><i class="fa fa-door-open" style="width:14px"></i> Room 202</span>
+            <span><i class="fa fa-star" style="width:14px"></i> 3 units</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:5px"><span style="color:var(--text-secondary)">Attendance</span><span style="color:var(--accent);font-weight:700">70%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:6px">7 present / 10 sessions</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('subjects.html');
+</script>
+</body>
+</html>

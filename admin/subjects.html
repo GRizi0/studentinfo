@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subjects – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Subject Management</h1>
+        <p>Manage subjects and schedules per course</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="openModal('inviteModal')"><i class="fa fa-envelope"></i> Invite Student</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('addModal')"><i class="fa fa-plus"></i> Add Subject</button>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <div class="card-header"><h3>All Subjects</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Subject</th><th>Course</th><th>Instructor</th><th>Schedule</th><th>Room</th><th>Units</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Web Development</strong></td><td><span class="badge badge-student">BS IT</span></td><td>Prof. Santos</td><td>Monday 8:00 AM–10:00 AM</td><td>Room 101</td><td>3</td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-success" onclick="alert('Demo: Invitations sent!')"><i class="fa fa-paper-plane"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>2</td><td><strong>Data Structures</strong></td><td><span class="badge badge-student">BS CS</span></td><td>Prof. Reyes</td><td>Tuesday 10:00 AM–12:00 PM</td><td>Room 202</td><td>3</td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-success" onclick="alert('Demo: Invitations sent!')"><i class="fa fa-paper-plane"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>3</td><td><strong>Database Management</strong></td><td><span class="badge badge-student">BS IT</span></td><td>Prof. Cruz</td><td>Wednesday 1:00 PM–3:00 PM</td><td>Room 103</td><td>3</td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-success" onclick="alert('Demo: Invitations sent!')"><i class="fa fa-paper-plane"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>4</td><td><strong>Anatomy & Physiology</strong></td><td><span class="badge badge-student">BS Nursing</span></td><td>Prof. Garcia</td><td>Thursday 7:00 AM–9:00 AM</td><td>Room 301</td><td>4</td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-success" onclick="alert('Demo: Invitations sent!')"><i class="fa fa-paper-plane"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Add Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-plus"></i> Add Subject</h3><button class="modal-close" onclick="closeModal('addModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Course *</label><select><option>-- Select Course --</option><option>BS IT</option><option>BS CS</option><option>BS Nursing</option></select></div>
+      <div class="form-group"><label>Subject Name *</label><input type="text" required></div>
+      <div class="form-group"><label>Instructor</label><input type="text"></div>
+      <div class="form-group"><label>Units</label><input type="number" value="3" min="1" max="6"></div>
+      <div class="form-group"><label>Day</label><select><option value="">-- No Schedule --</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group"><label>Start Time</label><input type="time"></div>
+        <div class="form-group"><label>End Time</label><input type="time"></div>
+      </div>
+      <div class="form-group"><label>Room</label><input type="text" placeholder="e.g. Room 101"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Save disabled');closeModal('addModal')"><i class="fa fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+<!-- Invite Modal -->
+<div class="modal-overlay" id="inviteModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-envelope"></i> Invite Student to Subject</h3><button class="modal-close" onclick="closeModal('inviteModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Select Student *</label><select><option>-- Choose Student --</option><option>Juan Dela Cruz (2024-00001)</option><option>Maria Santos (2024-00002)</option></select></div>
+      <div class="form-group"><label>Select Subject *</label><select><option>-- Choose Subject --</option><option>Web Development</option><option>Data Structures</option><option>Database Management</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('inviteModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Invite sent!');closeModal('inviteModal')"><i class="fa fa-paper-plane"></i> Send Invite</button>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('admin');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderAdminSidebar('subjects.html');
+</script>
+</body>
+</html>

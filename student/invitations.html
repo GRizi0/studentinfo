@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitations – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Subject Invitations</h1>
+        <p>Accept or decline subject enrollment invitations</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-admin">Pending</span></div>
+          <h3 style="font-size:1rem;margin-bottom:4px">Web Development</h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">BS Information Technology</p>
+          <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;margin-bottom:14px">
+            <span><i class="fa fa-chalkboard-teacher" style="width:16px"></i> Prof. Santos</span>
+            <span><i class="fa fa-clock" style="width:16px"></i> Monday 8:00 AM – 10:00 AM</span>
+            <span><i class="fa fa-door-open" style="width:16px"></i> Room 101</span>
+            <span><i class="fa fa-star" style="width:16px"></i> 3 units</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-success btn-sm" style="flex:1" onclick="acceptInvite(this)"><i class="fa fa-check"></i> Accept</button>
+            <button class="btn btn-danger btn-sm" style="flex:1" onclick="declineInvite(this)"><i class="fa fa-xmark"></i> Decline</button>
+          </div>
+        </div></div>
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-admin">Pending</span></div>
+          <h3 style="font-size:1rem;margin-bottom:4px">Database Management</h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">BS Information Technology</p>
+          <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;margin-bottom:14px">
+            <span><i class="fa fa-chalkboard-teacher" style="width:16px"></i> Prof. Cruz</span>
+            <span><i class="fa fa-clock" style="width:16px"></i> Wednesday 1:00 PM – 3:00 PM</span>
+            <span><i class="fa fa-door-open" style="width:16px"></i> Room 103</span>
+            <span><i class="fa fa-star" style="width:16px"></i> 3 units</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-success btn-sm" style="flex:1" onclick="acceptInvite(this)"><i class="fa fa-check"></i> Accept</button>
+            <button class="btn btn-danger btn-sm" style="flex:1" onclick="declineInvite(this)"><i class="fa fa-xmark"></i> Decline</button>
+          </div>
+        </div></div>
+        <div class="card" style="margin:0"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:10px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem"><i class="fa fa-book"></i></div><span class="badge badge-present">Accepted</span></div>
+          <h3 style="font-size:1rem;margin-bottom:4px">Data Structures</h3>
+          <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">BS Computer Science</p>
+          <div style="font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;margin-bottom:14px">
+            <span><i class="fa fa-chalkboard-teacher" style="width:16px"></i> Prof. Reyes</span>
+            <span><i class="fa fa-clock" style="width:16px"></i> Tuesday 10:00 AM – 12:00 PM</span>
+            <span><i class="fa fa-door-open" style="width:16px"></i> Room 202</span>
+            <span><i class="fa fa-star" style="width:16px"></i> 3 units</span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-secondary);text-align:center">Responded on Jan 10, 2025</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('invitations.html');
+function acceptInvite(btn) {
+  const card = btn.closest('.card-body');
+  card.querySelector('.badge').className = 'badge badge-present';
+  card.querySelector('.badge').textContent = 'Accepted';
+  btn.closest('div').innerHTML = '<p style="font-size:0.78rem;color:var(--text-secondary);text-align:center">Responded today</p>';
+}
+function declineInvite(btn) {
+  const card = btn.closest('.card-body');
+  card.querySelector('.badge').className = 'badge badge-absent';
+  card.querySelector('.badge').textContent = 'Declined';
+  btn.closest('div').innerHTML = '<p style="font-size:0.78rem;color:var(--text-secondary);text-align:center">Responded today</p>';
+}
+</script>
+</body>
+</html>

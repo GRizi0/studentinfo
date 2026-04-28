@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>StudentInfo</title></head>
+<body>
+<script>
+const u = JSON.parse(localStorage.getItem('sims_user') || 'null');
+if (!u) window.location.replace('auth/login.html');
+else if (u.role === 'admin') window.location.replace('admin/dashboard.html');
+else window.location.replace('student/dashboard.html');
+</script>
+</body></html>

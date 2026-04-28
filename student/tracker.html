@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Tracker – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Progress Tracker</h1>
+        <p>Your attendance and task progress overview</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon green"><i class="fa fa-circle-check"></i></div><div class="stat-info"><div class="value">85%</div><div class="label">Attendance Rate</div></div></div>
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa fa-list-check"></i></div><div class="stat-info"><div class="value">60%</div><div class="label">Tasks Completed</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><i class="fa fa-calendar-check"></i></div><div class="stat-info"><div class="value">17</div><div class="label">Days Present</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fa fa-check-double"></i></div><div class="stat-info"><div class="value">6/10</div><div class="label">Tasks Done</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3><i class="fa fa-chart-line" style="color:var(--accent)"></i> Overall Attendance</h3></div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+            <div style="text-align:center;min-width:100px"><div style="font-size:3rem;font-weight:700;color:var(--success)">85%</div><div style="font-size:0.8rem;color:var(--text-secondary)">20 total sessions</div></div>
+            <div style="flex:1;min-width:200px">
+              <div class="progress-bar" style="height:14px;margin-bottom:10px"><div class="progress-fill" style="width:85%;background:var(--success)"></div></div>
+              <div style="display:flex;gap:20px;font-size:0.82rem;flex-wrap:wrap">
+                <span style="color:var(--success)"><i class="fa fa-circle-check"></i> 17 Present</span>
+                <span style="color:var(--warning)"><i class="fa fa-clock"></i> 1 Late</span>
+                <span style="color:var(--danger)"><i class="fa fa-circle-xmark"></i> 2 Absent</span>
+              </div>
+              <div style="margin-top:8px;font-size:0.78rem;color:var(--success)"><i class="fa fa-circle-check"></i> Good standing — above 75% requirement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3><i class="fa fa-list-check" style="color:var(--accent)"></i> Task Progress</h3><a href="tasks.html" class="btn btn-sm btn-outline">Manage Tasks</a></div>
+        <div class="card-body">
+          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+            <div style="text-align:center;min-width:100px"><div style="font-size:3rem;font-weight:700;color:var(--accent)">60%</div><div style="font-size:0.8rem;color:var(--text-secondary)">6 of 10 done</div></div>
+            <div style="flex:1;min-width:200px"><div class="progress-bar" style="height:14px"><div class="progress-fill" style="width:60%"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3><i class="fa fa-layer-group" style="color:var(--success)"></i> Attendance per Subject</h3></div>
+        <div class="card-body">
+          <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:600;font-size:0.92rem">Web Development</div><div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">9 present · 0 late · 10 total</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--success)">90%</div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:90%;background:var(--success)"></div></div>
+            <div style="margin-top:6px;font-size:0.75rem;color:var(--success)"><i class="fa fa-circle-check"></i> Good standing</div>
+          </div>
+          <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:600;font-size:0.92rem">Database Management</div><div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">8 present · 1 late · 10 total</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--success)">80%</div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--success)"></div></div>
+            <div style="margin-top:6px;font-size:0.75rem;color:var(--success)"><i class="fa fa-circle-check"></i> Good standing</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:600;font-size:0.92rem">Data Structures</div><div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px">7 present · 0 late · 10 total</div></div><div style="font-size:1.4rem;font-weight:700;color:var(--warning)">70%</div></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--warning)"></div></div>
+            <div style="margin-top:6px;font-size:0.75rem;color:var(--warning)"><i class="fa fa-triangle-exclamation"></i> Needs improvement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('tracker.html');
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Course Management</h1>
+        <p>Create, edit and manage courses</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="openModal('addModal')"><i class="fa fa-plus"></i> Add Course</button>
+        <button class="btn btn-outline btn-sm" onclick="openModal('enrollModal')"><i class="fa fa-user-plus"></i> Enroll Student</button>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <div class="card-header"><h3>All Courses</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Course Name</th><th>Description</th><th>Enrolled</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Bachelor of Information Management</strong></td><td style="color:var(--text-secondary)">Study of information systems and data management.</td><td><span class="badge badge-student">3 students</span></td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>2</td><td><strong>BS Information Technology</strong></td><td style="color:var(--text-secondary)">Covers software development and networking.</td><td><span class="badge badge-student">8 students</span></td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>3</td><td><strong>BS Computer Science</strong></td><td style="color:var(--text-secondary)">Focuses on algorithms and programming.</td><td><span class="badge badge-student">6 students</span></td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>4</td><td><strong>BS Nursing</strong></td><td style="color:var(--text-secondary)">Prepares students for professional nursing.</td><td><span class="badge badge-student">5 students</span></td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+              <tr><td>5</td><td><strong>BS Accountancy</strong></td><td style="color:var(--text-secondary)">Covers financial accounting and taxation.</td><td><span class="badge badge-student">3 students</span></td><td><div class="actions"><button class="btn btn-sm btn-warning" onclick="alert('Demo: Edit disabled')"><i class="fa fa-pen"></i></button><button class="btn btn-sm btn-danger" onclick="alert('Demo: Delete disabled')"><i class="fa fa-trash"></i></button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Add Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-book"></i> Add Course</h3><button class="modal-close" onclick="closeModal('addModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Course Name *</label><input type="text" required></div>
+      <div class="form-group"><label>Description</label><textarea rows="3"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Save disabled');closeModal('addModal')"><i class="fa fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+<!-- Enroll Modal -->
+<div class="modal-overlay" id="enrollModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-user-plus"></i> Enroll Student</h3><button class="modal-close" onclick="closeModal('enrollModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Select Student *</label><select><option>-- Choose Student --</option><option>Juan Dela Cruz (2024-00001)</option><option>Maria Santos (2024-00002)</option><option>Pedro Reyes (2024-00003)</option></select></div>
+      <div class="form-group"><label>Select Course *</label><select><option>-- Choose Course --</option><option>BS Information Technology</option><option>BS Computer Science</option><option>BS Nursing</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('enrollModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Enroll disabled');closeModal('enrollModal')"><i class="fa fa-check"></i> Enroll</button>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('admin');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderAdminSidebar('courses.html');
+</script>
+</body>
+</html>

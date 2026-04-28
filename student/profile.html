@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Profile</h1>
+        <p>View and update your personal information</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">J</div>
+        <div class="profile-info">
+          <h2 id="profileName">Juan Dela Cruz</h2>
+          <p id="profileEmail">student@school.com</p>
+          <p style="margin-top:4px"><span class="badge badge-student">BS Information Technology</span> &nbsp;Year 2</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-pen" style="color:var(--accent)"></i> Edit Profile</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>Full Name</label><input type="text" id="editName" value="Juan Dela Cruz"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="editEmail" value="student@school.com"></div>
+            <div class="form-group"><label>Course</label><input type="text" value="BS Information Technology"></div>
+            <div class="form-group"><label>Year Level</label><select><option>Year 1</option><option selected>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option></select></div>
+            <button class="btn btn-primary" onclick="saveProfile()"><i class="fa fa-save"></i> Save Changes</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-lock" style="color:var(--warning)"></i> Change Password</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>Current Password</label><input type="password" required></div>
+            <div class="form-group"><label>New Password</label><input type="password" required></div>
+            <div class="form-group"><label>Confirm New Password</label><input type="password" required></div>
+            <button class="btn btn-warning" onclick="alert('Demo: Password change disabled.')"><i class="fa fa-key"></i> Change Password</button>
+          </div>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-header"><h3><i class="fa fa-info-circle" style="color:var(--success)"></i> Student Information</h3></div>
+          <div class="card-body">
+            <div class="info-grid">
+              <div class="info-item"><label>Student ID</label><span>2024-00001</span></div>
+              <div class="info-item"><label>Full Name</label><span id="infoName">Juan Dela Cruz</span></div>
+              <div class="info-item"><label>Email</label><span id="infoEmail">student@school.com</span></div>
+              <div class="info-item"><label>Course</label><span>BS Information Technology</span></div>
+              <div class="info-item"><label>Year Level</label><span>Year 2</span></div>
+              <div class="info-item"><label>Role</label><span><span class="badge badge-student">Student</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) {
+  document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('profile.html');
+  document.getElementById('profileName').textContent = user.name;
+  document.getElementById('profileAvatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('editName').value = user.name;
+}
+function saveProfile() {
+  const name = document.getElementById('editName').value;
+  const email = document.getElementById('editEmail').value;
+  const u = JSON.parse(localStorage.getItem('sims_user'));
+  u.name = name; u.email = email;
+  localStorage.setItem('sims_user', JSON.stringify(u));
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('profileAvatar').textContent = name[0].toUpperCase();
+  document.getElementById('infoName').textContent = name;
+  document.getElementById('infoEmail').textContent = email;
+  alert('Profile updated!');
+}
+</script>
+</body>
+</html>

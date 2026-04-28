@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitations – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Subject Invitations</h1>
+        <p>Track student enrollment invitations</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="attendance-summary">
+        <div class="att-box" style="border-color:var(--warning)"><div class="num" style="color:var(--warning)">4</div><div class="lbl">Pending</div></div>
+        <div class="att-box present"><div class="num">12</div><div class="lbl">Accepted</div></div>
+        <div class="att-box absent"><div class="num">2</div><div class="lbl">Declined</div></div>
+        <div class="att-box total"><div class="num">18</div><div class="lbl">Total Sent</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Invitations</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Student</th><th>ID</th><th>Subject</th><th>Course</th><th>Sent</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Juan Dela Cruz</td><td>2024-00001</td><td>Web Development</td><td>BS IT</td><td style="color:var(--text-secondary);font-size:0.8rem">Jan 10, 2025</td><td><span class="badge badge-present">Accepted</span></td></tr>
+              <tr><td>2</td><td>Juan Dela Cruz</td><td>2024-00001</td><td>Database Management</td><td>BS IT</td><td style="color:var(--text-secondary);font-size:0.8rem">Jan 10, 2025</td><td><span class="badge badge-present">Accepted</span></td></tr>
+              <tr><td>3</td><td>Maria Santos</td><td>2024-00002</td><td>Data Structures</td><td>BS CS</td><td style="color:var(--text-secondary);font-size:0.8rem">Jan 11, 2025</td><td><span class="badge badge-admin">Pending</span></td></tr>
+              <tr><td>4</td><td>Pedro Reyes</td><td>2024-00003</td><td>Anatomy & Physiology</td><td>BS Nursing</td><td style="color:var(--text-secondary);font-size:0.8rem">Jan 12, 2025</td><td><span class="badge badge-absent">Declined</span></td></tr>
+              <tr><td>5</td><td>Ana Garcia</td><td>2024-00004</td><td>Web Development</td><td>BS IT</td><td style="color:var(--text-secondary);font-size:0.8rem">Jan 13, 2025</td><td><span class="badge badge-admin">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('admin');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderAdminSidebar('invitations.html');
+</script>
+</body>
+</html>

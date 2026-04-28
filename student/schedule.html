@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Schedule – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.schedule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.day-col{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.day-header{padding:12px 16px;background:rgba(108,99,255,0.1);border-bottom:1px solid var(--border);font-weight:700;font-size:0.85rem;color:var(--accent)}
+.day-header.today{background:rgba(108,99,255,0.25)}
+.subject-slot{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.subject-slot:last-child{border-bottom:none}
+.sname{font-weight:600;font-size:0.88rem;margin-bottom:4px}
+.stime{font-size:0.78rem;color:var(--accent2)}
+.sinstr,.sroom{font-size:0.76rem;color:var(--text-secondary);margin-top:2px}
+.no-class{padding:16px;text-align:center;color:var(--text-secondary);font-size:0.8rem;opacity:0.5}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Schedule</h1>
+        <p>Weekly class timetable</p>
+      </div>
+      <div class="topbar-right"><span style="font-size:0.8rem;color:var(--text-secondary)" id="dateDisplay"></span></div>
+    </div>
+    <div class="page-content">
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('schedule.html');
+document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const today = days[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+const schedule = {
+  Monday: [{name:'Web Development',time:'8:00 AM – 10:00 AM',instr:'Prof. Santos',room:'Room 101'}],
+  Tuesday: [{name:'Data Structures',time:'10:00 AM – 12:00 PM',instr:'Prof. Reyes',room:'Room 202'}],
+  Wednesday: [{name:'Database Management',time:'1:00 PM – 3:00 PM',instr:'Prof. Cruz',room:'Room 103'}],
+  Thursday: [], Friday: [], Saturday: [], Sunday: []
+};
+const grid = document.getElementById('scheduleGrid');
+days.forEach(day => {
+  const isToday = day === today;
+  const slots = schedule[day];
+  grid.innerHTML += `<div class="day-col">
+    <div class="day-header ${isToday?'today':''}">${day}${isToday?' <span style="font-size:0.7rem;opacity:0.8">• Today</span>':''}</div>
+    ${slots.length ? slots.map(s=>`<div class="subject-slot"><div class="sname">${s.name}</div><div class="stime"><i class="fa fa-clock"></i> ${s.time}</div><div class="sinstr"><i class="fa fa-user"></i> ${s.instr}</div><div class="sroom"><i class="fa fa-door-open"></i> ${s.room}</div></div>`).join('') : '<div class="no-class">No class</div>'}
+  </div>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Attendance</h1>
+        <p>Mark and view your attendance records</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="attendance-summary">
+        <div class="att-box present"><div class="num">17</div><div class="lbl">Present</div></div>
+        <div class="att-box absent"><div class="num">2</div><div class="lbl">Absent</div></div>
+        <div class="att-box" style="border-color:var(--warning)"><div class="num" style="color:var(--warning)">1</div><div class="lbl">Late</div></div>
+        <div class="att-box" style="border-color:var(--success)"><div class="num" style="color:var(--success)">85%</div><div class="lbl">Rate</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3><i class="fa fa-calendar-day" style="color:var(--accent)"></i> Today's Classes</h3></div>
+        <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+          <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-weight:700;margin-bottom:6px">Web Development</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px"><i class="fa fa-clock"></i> 8:00 AM – 10:00 AM &nbsp;<i class="fa fa-door-open"></i> Room 101</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-success btn-sm" onclick="markAtt(this,'Present')"><i class="fa fa-check"></i> Present</button>
+              <button class="btn btn-warning btn-sm" onclick="markAtt(this,'Late')"><i class="fa fa-clock"></i> Late</button>
+              <button class="btn btn-danger btn-sm" onclick="markAtt(this,'Absent')"><i class="fa fa-xmark"></i> Absent</button>
+            </div>
+          </div>
+          <div style="background:var(--bg-dark);border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div style="font-weight:700;margin-bottom:6px">Database Management</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px"><i class="fa fa-clock"></i> 1:00 PM – 3:00 PM &nbsp;<i class="fa fa-door-open"></i> Room 103</div>
+            <span class="badge badge-present">Marked: Present</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Attendance History</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Date</th><th>Subject</th><th>Status</th><th>Marked By</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Jan 15, 2025</td><td>Web Development</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Admin</td></tr>
+              <tr><td>2</td><td>Jan 15, 2025</td><td>Database Management</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Student</td></tr>
+              <tr><td>3</td><td>Jan 14, 2025</td><td>Web Development</td><td><span class="badge badge-admin">Late</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Student</td></tr>
+              <tr><td>4</td><td>Jan 13, 2025</td><td>Database Management</td><td><span class="badge badge-absent">Absent</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Admin</td></tr>
+              <tr><td>5</td><td>Jan 12, 2025</td><td>Data Structures</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Student</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('attendance.html');
+function markAtt(btn, status) {
+  const card = btn.closest('div[style]');
+  const colors = {Present:'badge-present', Late:'badge-admin', Absent:'badge-absent'};
+  card.querySelector('div:last-child').innerHTML = `<span class="badge ${colors[status]}">Marked: ${status}</span>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>My Dashboard</h1>
+        <p id="welcomeMsg">Welcome back!</p>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="alert alert-info"><i class="fa fa-envelope"></i> You have <strong>2</strong> pending subject invitation(s). <a href="invitations.html" style="color:var(--accent);font-weight:700">View now →</a></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon purple"><i class="fa fa-book-open"></i></div><div class="stat-info"><div class="value">3</div><div class="label">Enrolled Subjects</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa fa-circle-check"></i></div><div class="stat-info"><div class="value">85%</div><div class="label">Attendance Rate</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fa fa-list-check"></i></div><div class="stat-info"><div class="value">4</div><div class="label">Pending Tasks</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><i class="fa fa-chart-line"></i></div><div class="stat-info"><div class="value">60%</div><div class="label">Tasks Done</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-calendar-day" style="color:var(--accent)"></i> Today – <span id="todayDay"></span></h3><a href="schedule.html" class="btn btn-sm btn-outline">Full Schedule</a></div>
+          <div class="card-body">
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)"><div style="width:4px;border-radius:4px;background:var(--accent);align-self:stretch;flex-shrink:0"></div><div><div style="font-weight:600;font-size:0.88rem">Web Development</div><div style="font-size:0.78rem;color:var(--accent2)">8:00 AM – 10:00 AM</div><div style="font-size:0.75rem;color:var(--text-secondary)">Room 101</div></div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0"><div style="width:4px;border-radius:4px;background:var(--accent);align-self:stretch;flex-shrink:0"></div><div><div style="font-weight:600;font-size:0.88rem">Database Management</div><div style="font-size:0.78rem;color:var(--accent2)">1:00 PM – 3:00 PM</div><div style="font-size:0.75rem;color:var(--text-secondary)">Room 103</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-chart-pie" style="color:var(--success)"></i> Attendance</h3><a href="attendance.html" class="btn btn-sm btn-outline">View All</a></div>
+          <div class="card-body">
+            <div style="text-align:center;margin-bottom:16px"><div style="font-size:3rem;font-weight:700;color:var(--success)">85%</div><div style="font-size:0.8rem;color:var(--text-secondary)">20 total sessions</div></div>
+            <div class="progress-bar" style="height:10px;margin-bottom:10px"><div class="progress-fill" style="width:85%"></div></div>
+            <div style="display:flex;justify-content:space-around;font-size:0.8rem">
+              <span style="color:var(--success)"><i class="fa fa-check"></i> 17 Present</span>
+              <span style="color:var(--warning)"><i class="fa fa-clock"></i> 1 Late</span>
+              <span style="color:var(--danger)"><i class="fa fa-xmark"></i> 2 Absent</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-list-check" style="color:var(--warning)"></i> Upcoming Tasks</h3><a href="tasks.html" class="btn btn-sm btn-outline">All Tasks</a></div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:0.88rem;font-weight:600">Web Dev Assignment 3</div><div style="font-size:0.75rem;color:var(--text-secondary)">Due: Jan 20</div></div><span style="font-size:0.72rem;padding:2px 8px;border-radius:20px;background:rgba(108,99,255,0.2);color:var(--accent)">In Progress</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><div style="font-size:0.88rem;font-weight:600">DB Project Proposal</div><div style="font-size:0.75rem;color:var(--text-secondary)">Due: Jan 25</div></div><span style="font-size:0.72rem;padding:2px 8px;border-radius:20px;background:rgba(255,183,3,0.15);color:var(--warning)">Pending</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0"><div><div style="font-size:0.88rem;font-weight:600">Algorithm Homework</div><div style="font-size:0.75rem;color:var(--danger)">Overdue: Jan 10</div></div><span style="font-size:0.72rem;padding:2px 8px;border-radius:20px;background:rgba(255,183,3,0.15);color:var(--warning)">Pending</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3><i class="fa fa-chart-line" style="color:var(--accent)"></i> Task Progress</h3></div>
+          <div class="card-body">
+            <div style="text-align:center;margin-bottom:16px"><div style="font-size:3rem;font-weight:700;color:var(--accent)">60%</div><div style="font-size:0.8rem;color:var(--text-secondary)">6 of 10 tasks completed</div></div>
+            <div class="progress-bar" style="height:10px;margin-bottom:10px"><div class="progress-fill" style="width:60%"></div></div>
+            <div style="display:flex;justify-content:space-around;font-size:0.8rem">
+              <span style="color:var(--warning)"><i class="fa fa-hourglass-half"></i> 3 Pending</span>
+              <span style="color:var(--accent)"><i class="fa fa-spinner"></i> 1 In Progress</span>
+              <span style="color:var(--success)"><i class="fa fa-check"></i> 6 Done</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-header"><h3><i class="fa fa-calendar" style="color:var(--warning)"></i> Recent Attendance</h3><a href="attendance.html" class="btn btn-sm btn-outline">View All</a></div>
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Jan 15, 2025</td><td>Web Development</td><td><span class="badge badge-present">Present</span></td></tr>
+                <tr><td>Jan 15, 2025</td><td>Database Management</td><td><span class="badge badge-present">Present</span></td></tr>
+                <tr><td>Jan 14, 2025</td><td>Web Development</td><td><span class="badge badge-admin">Late</span></td></tr>
+                <tr><td>Jan 13, 2025</td><td>Database Management</td><td><span class="badge badge-absent">Absent</span></td></tr>
+                <tr><td>Jan 12, 2025</td><td>Web Development</td><td><span class="badge badge-present">Present</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('student');
+if (user) {
+  document.getElementById('welcomeMsg').textContent = 'Welcome back, ' + user.name + '! — ' + new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('sidebarContainer').innerHTML = renderStudentSidebar('dashboard.html');
+}
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+document.getElementById('todayDay').textContent = days[new Date().getDay()];
+</script>
+</body>
+</html>

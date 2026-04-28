@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requirements Review – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.badge-pending { background:rgba(255,183,3,0.2); color:var(--warning); }
+.badge-evaluation { background:rgba(108,99,255,0.2); color:var(--accent); }
+.badge-approved { background:rgba(6,214,160,0.2); color:var(--success); }
+.badge-rejected { background:rgba(255,77,109,0.2); color:var(--danger); }
+.badge-resubmit { background:rgba(255,77,109,0.15); color:var(--danger); }
+.badge-interview { background:rgba(108,99,255,0.2); color:var(--accent); }
+.badge-payment { background:rgba(255,183,3,0.2); color:var(--warning); }
+.badge-enrolled { background:rgba(6,214,160,0.2); color:var(--success); }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Requirements Review</h1>
+        <p>Review, approve or reject student submissions</p>
+      </div>
+    </div>
+    <div class="page-content">
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom:24px">
+        <div class="stat-card"><div class="stat-icon orange"><i class="fa fa-clock"></i></div><div class="stat-info"><div class="value" id="cntPending">0</div><div class="label">Pending Review</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fa fa-circle-check"></i></div><div class="stat-info"><div class="value" id="cntApproved">0</div><div class="label">Approved</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fa fa-circle-xmark"></i></div><div class="stat-info"><div class="value" id="cntRejected">0</div><div class="label">Rejected</div></div></div>
+        <div class="stat-card"><div class="stat-icon teal"><i class="fa fa-graduation-cap"></i></div><div class="stat-info"><div class="value" id="cntEnrolled">0</div><div class="label">Enrolled</div></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>All Submissions</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Student</th><th>Type</th><th>Submitted Files</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="submissionsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Action Modal -->
+<div class="modal-overlay" id="actionModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <h3 id="modalTitle">Review Submission</h3>
+      <button class="modal-close" onclick="closeModal('actionModal')"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('admin');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderAdminSidebar('requirements.html');
+
+const BADGE = {
+  'Pending Review': 'badge-pending',
+  'Under Evaluation': 'badge-evaluation',
+  'Approved': 'badge-approved',
+  'Rejected': 'badge-rejected',
+  'Resubmission Required': 'badge-resubmit',
+  'Interview Scheduled': 'badge-interview',
+  'Interview Completed': 'badge-interview',
+  'Payment Required': 'badge-payment',
+  'Paid': 'badge-approved',
+  'Enrolled': 'badge-enrolled',
+};
+
+function getSubmissions() {
+  return JSON.parse(localStorage.getItem('sims_submissions') || '[]');
+}
+function saveSubmissions(data) {
+  localStorage.setItem('sims_submissions', JSON.stringify(data));
+}
+
+function addStudentNotif(msg, icon, color) {
+  const notifs = JSON.parse(localStorage.getItem('sims_notifs_student') || '[]');
+  notifs.unshift({ msg, icon, color, time: 'Just now', unread: true });
+  localStorage.setItem('sims_notifs_student', JSON.stringify(notifs));
+}
+
+function renderTable() {
+  const subs = getSubmissions();
+  document.getElementById('cntPending').textContent = subs.filter(s => s.status === 'Pending Review').length;
+  document.getElementById('cntApproved').textContent = subs.filter(s => ['Approved','Interview Scheduled','Interview Completed','Payment Required','Paid'].includes(s.status)).length;
+  document.getElementById('cntRejected').textContent = subs.filter(s => s.status === 'Rejected').length;
+  document.getElementById('cntEnrolled').textContent = subs.filter(s => s.status === 'Enrolled').length;
+
+  const tbody = document.getElementById('submissionsTable');
+  if (!subs.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fa fa-inbox"></i><p>No submissions yet.</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = subs.map((s, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${s.student}</strong></td>
+      <td><span class="badge badge-student">${s.type}</span></td>
+      <td style="font-size:0.8rem;color:var(--text-secondary)">${s.files.join(', ')}</td>
+      <td style="font-size:0.8rem;color:var(--text-secondary)">${s.date}</td>
+      <td><span class="badge ${BADGE[s.status]||'badge-pending'}">${s.status}</span></td>
+      <td><div class="actions">
+        <button class="btn btn-sm btn-outline" onclick="openReview(${s.id})"><i class="fa fa-eye"></i> Review</button>
+      </div></td>
+    </tr>
+  `).join('');
+}
+
+function openReview(id) {
+  const subs = getSubmissions();
+  const s = subs.find(x => x.id === id);
+  if (!s) return;
+
+  document.getElementById('modalTitle').textContent = 'Review: ' + s.student + ' (' + s.type + ')';
+
+  let body = `
+    <div style="margin-bottom:16px">
+      <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Submitted Documents</div>
+      ${s.files.map(f => `<div style="padding:8px 12px;background:var(--bg-dark);border-radius:8px;margin-bottom:6px;font-size:0.85rem"><i class="fa fa-file" style="color:var(--accent);margin-right:8px"></i>${f}</div>`).join('')}
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Current Status</div>
+      <span class="badge ${BADGE[s.status]||'badge-pending'}">${s.status}</span>
+    </div>`;
+
+  // If approved freshmen — show CHED path selector
+  if (s.status === 'Approved' && s.type === 'Freshmen') {
+    body += `
+      <div style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:10px;padding:16px;margin-bottom:16px">
+        <div style="font-weight:700;margin-bottom:12px"><i class="fa fa-graduation-cap" style="color:var(--accent)"></i> CHED Coverage Check</div>
+        <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px">Is the student's course CHED-covered?</div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary btn-sm" style="width:auto" onclick="setPath(${id},'ched')"><i class="fa fa-calendar"></i> Yes – Schedule Interview</button>
+          <button class="btn btn-warning btn-sm" style="width:auto" onclick="setPath(${id},'payment')"><i class="fa fa-peso-sign"></i> No – Set Payment</button>
+        </div>
+      </div>`;
+  }
+
+  // Interview form
+  if (s.status === 'Interview Scheduled') {
+    body += `<div style="background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:10px;padding:16px;margin-bottom:16px;font-size:0.85rem"><i class="fa fa-calendar" style="color:var(--accent)"></i> Interview scheduled. Mark as completed when done.</div>`;
+  }
+
+  document.getElementById('modalBody').innerHTML = body;
+
+  let footer = `<button class="btn btn-secondary" onclick="closeModal('actionModal')">Close</button>`;
+  if (!['Enrolled','Rejected'].includes(s.status)) {
+    if (s.status === 'Pending Review') {
+      footer += `<button class="btn btn-outline btn-sm" style="width:auto" onclick="updateStatus(${id},'Under Evaluation')"><i class="fa fa-magnifying-glass"></i> Mark Under Evaluation</button>`;
+    }
+    if (['Pending Review','Under Evaluation'].includes(s.status)) {
+      footer += `<button class="btn btn-success btn-sm" style="width:auto" onclick="updateStatus(${id},'Approved')"><i class="fa fa-check"></i> Approve</button>`;
+      footer += `<button class="btn btn-danger btn-sm" style="width:auto" onclick="updateStatus(${id},'Rejected')"><i class="fa fa-xmark"></i> Reject</button>`;
+      footer += `<button class="btn btn-warning btn-sm" style="width:auto" onclick="updateStatus(${id},'Resubmission Required')"><i class="fa fa-rotate"></i> Request Resubmission</button>`;
+    }
+    if (s.status === 'Interview Scheduled') {
+      footer += `<button class="btn btn-success btn-sm" style="width:auto" onclick="updateStatus(${id},'Interview Completed')"><i class="fa fa-check-double"></i> Mark Interview Completed</button>`;
+    }
+    if (['Interview Completed','Paid'].includes(s.status)) {
+      footer += `<button class="btn btn-success btn-sm" style="width:auto" onclick="updateStatus(${id},'Enrolled')"><i class="fa fa-graduation-cap"></i> Mark as Enrolled</button>`;
+    }
+  }
+  document.getElementById('modalFooter').innerHTML = footer;
+  openModal('actionModal');
+}
+
+function setPath(id, path) {
+  closeModal('actionModal');
+  if (path === 'ched') {
+    const date = prompt('Enter interview date (e.g. May 5, 2026):');
+    const time = prompt('Enter interview time (e.g. 10:00 AM):');
+    if (date && time) {
+      localStorage.setItem('sims_ched_' + id, 'true');
+      localStorage.setItem('sims_interview_date', date);
+      localStorage.setItem('sims_interview_time', time);
+      updateStatus(id, 'Interview Scheduled', `📅 Your interview is scheduled on <strong>${date}</strong> at <strong>${time}</strong>.`, 'fa-calendar', 'var(--accent)');
+    }
+  } else {
+    const amount = prompt('Enter tuition amount (e.g. ₱15,000):');
+    const deadline = prompt('Enter payment deadline (e.g. May 10, 2026):');
+    if (amount && deadline) {
+      localStorage.setItem('sims_payment_amount', amount);
+      localStorage.setItem('sims_payment_deadline', deadline);
+      updateStatus(id, 'Payment Required', `💰 Tuition payment of <strong>${amount}</strong> is required. Deadline: <strong>${deadline}</strong>.`, 'fa-peso-sign', 'var(--warning)');
+    }
+  }
+}
+
+function updateStatus(id, newStatus, notifMsg, notifIcon, notifColor) {
+  const subs = getSubmissions();
+  const idx = subs.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  subs[idx].status = newStatus;
+  saveSubmissions(subs);
+
+  const msgs = {
+    'Under Evaluation': { msg: 'Your requirements are now <strong>Under Evaluation</strong>.', icon: 'fa-magnifying-glass', color: 'var(--accent)' },
+    'Approved': { msg: '✅ Your application has been <strong>Approved</strong>!', icon: 'fa-circle-check', color: 'var(--success)' },
+    'Rejected': { msg: '❌ Your application has been <strong>Rejected</strong>. Contact admin for details.', icon: 'fa-circle-xmark', color: 'var(--danger)' },
+    'Resubmission Required': { msg: '🔁 Your requirements need to be <strong>resubmitted</strong>. Please check with admin.', icon: 'fa-rotate', color: 'var(--danger)' },
+    'Interview Completed': { msg: '✅ Your interview has been marked as <strong>Completed</strong>.', icon: 'fa-check-double', color: 'var(--success)' },
+    'Enrolled': { msg: '🎓 Congratulations! You are now officially <strong>Enrolled</strong>!', icon: 'fa-graduation-cap', color: 'var(--success)' },
+  };
+
+  const n = notifMsg ? { msg: notifMsg, icon: notifIcon, color: notifColor } : msgs[newStatus];
+  if (n) addStudentNotif(n.msg, n.icon, n.color);
+
+  closeModal('actionModal');
+  renderTable();
+}
+
+// Seed demo data if empty
+if (!getSubmissions().length) {
+  const demo = [
+    { id: 1001, student: 'Juan Dela Cruz', type: 'Freshmen', files: ['Form 138','Certificate of Good Moral','PSA Birth Certificate','2x2 ID Picture'], status: 'Pending Review', date: 'Jan 15, 2025' },
+    { id: 1002, student: 'Maria Santos', type: 'Transferee', files: ['Transcript of Records','Honorable Dismissal','Certificate of Good Moral','PSA Birth Certificate'], status: 'Under Evaluation', date: 'Jan 14, 2025' },
+    { id: 1003, student: 'Pedro Reyes', type: 'Regular Student', files: ['Previous Semester Grades','Clearance Form','Updated Registration Form'], status: 'Approved', date: 'Jan 13, 2025' },
+    { id: 1004, student: 'Ana Garcia', type: 'Freshmen', files: ['Form 138','Certificate of Good Moral','PSA Birth Certificate','2x2 ID Picture'], status: 'Resubmission Required', date: 'Jan 12, 2025' },
+    { id: 1005, student: 'Carlo Mendoza', type: 'Regular Student', files: ['Previous Semester Grades','Clearance Form','Updated Registration Form'], status: 'Enrolled', date: 'Jan 10, 2025' },
+  ];
+  saveSubmissions(demo);
+}
+
+renderTable();
+</script>
+</body>
+</html>

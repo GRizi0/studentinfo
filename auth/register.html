@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="auth-wrapper">
+  <div class="auth-box" style="max-width:480px">
+    <div class="logo">
+      <h1><span>Student</span>Info</h1>
+      <p>Create your student account</p>
+    </div>
+    <div class="alert alert-info" style="font-size:0.83rem"><i class="fa fa-info-circle"></i> This is a demo. Use <strong>student@school.com</strong> / <strong>student123</strong> to sign in.</div>
+    <form>
+      <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Juan Dela Cruz" required></div>
+      <div class="form-group"><label>Email Address *</label><input type="email" placeholder="student@school.com" required></div>
+      <div class="form-group"><label>Student ID *</label><input type="text" placeholder="e.g. 2024-00001" required></div>
+      <div class="form-group"><label>Course</label>
+        <select>
+          <option value="">-- Select Course --</option>
+          <option>Bachelor of Information Management</option>
+          <option>Bachelor of Science in Information Technology</option>
+          <option>Bachelor of Science in Computer Science</option>
+          <option>Bachelor of Science in Computer Engineering</option>
+          <option>Bachelor of Science in Electronics Engineering</option>
+          <option>Bachelor of Science in Nursing</option>
+          <option>Bachelor of Science in Accountancy</option>
+          <option>Bachelor of Science in Business Administration</option>
+          <option>Bachelor of Science in Education</option>
+          <option>Bachelor of Science in Civil Engineering</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Year Level</label>
+        <select>
+          <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Password *</label><input type="password" placeholder="Min. 6 characters" required></div>
+      <div class="form-group"><label>Confirm Password *</label><input type="password" placeholder="Repeat password" required></div>
+      <button type="button" class="btn btn-primary" onclick="alert('Demo mode: Registration is disabled. Use student@school.com / student123 to sign in.')"><i class="fa fa-user-plus"></i> Create Account</button>
+    </form>
+    <div class="auth-link">Already have an account? <a href="login.html">Sign In</a></div>
+  </div>
+</div>
+<script src="../js.js"></script>
+</body>
+</html>

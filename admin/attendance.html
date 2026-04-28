@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance – StudentInfo</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="layout">
+  <div id="sidebarContainer"></div>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+        <h1>Attendance Management</h1>
+        <p>Record and view student attendance</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="openModal('recordModal')"><i class="fa fa-plus"></i> Record</button>
+      </div>
+    </div>
+    <div class="page-content">
+      <div class="attendance-summary">
+        <div class="att-box present"><div class="num">142</div><div class="lbl">Present</div></div>
+        <div class="att-box absent"><div class="num">18</div><div class="lbl">Absent</div></div>
+        <div class="att-box" style="border-color:var(--warning)"><div class="num" style="color:var(--warning)">9</div><div class="lbl">Late</div></div>
+        <div class="att-box total"><div class="num">169</div><div class="lbl">Total</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Records</h3></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Student</th><th>ID</th><th>Subject</th><th>Date</th><th>Status</th><th>By</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Juan Dela Cruz</td><td>2024-00001</td><td>Web Development</td><td>Jan 15, 2025</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Admin</td></tr>
+              <tr><td>2</td><td>Juan Dela Cruz</td><td>2024-00001</td><td>Database Management</td><td>Jan 15, 2025</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Student</td></tr>
+              <tr><td>3</td><td>Maria Santos</td><td>2024-00002</td><td>Data Structures</td><td>Jan 14, 2025</td><td><span class="badge badge-absent">Absent</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Admin</td></tr>
+              <tr><td>4</td><td>Pedro Reyes</td><td>2024-00003</td><td>Anatomy & Physiology</td><td>Jan 14, 2025</td><td><span class="badge badge-admin">Late</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Student</td></tr>
+              <tr><td>5</td><td>Ana Garcia</td><td>2024-00004</td><td>Web Development</td><td>Jan 13, 2025</td><td><span class="badge badge-present">Present</span></td><td style="color:var(--text-secondary);font-size:0.8rem">Admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Record Modal -->
+<div class="modal-overlay" id="recordModal">
+  <div class="modal">
+    <div class="modal-header"><h3><i class="fa fa-calendar-check"></i> Record Attendance</h3><button class="modal-close" onclick="closeModal('recordModal')"><i class="fa fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Student *</label><select><option>-- Select --</option><option>Juan Dela Cruz (2024-00001)</option><option>Maria Santos (2024-00002)</option><option>Pedro Reyes (2024-00003)</option></select></div>
+      <div class="form-group"><label>Subject *</label><select><option>-- Select --</option><option>Web Development</option><option>Data Structures</option><option>Database Management</option></select></div>
+      <div class="form-group"><label>Date *</label><input type="date" id="attDate"></div>
+      <div class="form-group"><label>Status *</label><select><option>Present</option><option>Absent</option><option>Late</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('recordModal')">Cancel</button>
+      <button class="btn btn-primary" style="width:auto" onclick="alert('Demo: Save disabled');closeModal('recordModal')"><i class="fa fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+<script>const BASE='../';</script>
+<script src="../auth.js"></script>
+<script src="../js.js"></script>
+<script>
+const user = requireAuth('admin');
+if (user) document.getElementById('sidebarContainer').innerHTML = renderAdminSidebar('attendance.html');
+document.getElementById('attDate').value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
